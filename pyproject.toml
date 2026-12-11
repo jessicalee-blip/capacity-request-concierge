@@ -1,0 +1,26 @@
+[project]
+name = "capacity-request-concierge"
+version = "0.1.0"
+description = "Synthetic multi-agent ADK demo: a capacity request concierge with human-in-the-loop approval."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "google-adk>=1.16.0",
+  "google-cloud-secret-manager>=2.20.0",
+  "opentelemetry-api",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["capacity_concierge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

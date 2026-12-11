@@ -1,0 +1,38 @@
+[
+  {
+    "name": "fits_in_quota",
+    "tool": "check_project_quota",
+    "args": {"project_id": "acme-web-prod", "region": "us-east4", "resource": "vcpu", "requested_amount": 300},
+    "expect": {"status": "success", "fits_in_current_quota": true, "shortfall": 0}
+  },
+  {
+    "name": "shortfall",
+    "tool": "check_project_quota",
+    "args": {"project_id": "acme-web-prod", "region": "us-central1", "resource": "vcpu", "requested_amount": 500},
+    "expect": {"status": "success", "fits_in_current_quota": false, "shortfall": 150}
+  },
+  {
+    "name": "bad_resource_guided_error",
+    "tool": "check_project_quota",
+    "args": {"project_id": "acme-web-prod", "region": "us-central1", "resource": "tpu", "requested_amount": 8},
+    "expect": {"status": "error", "error_code": "INVALID_RESOURCE"}
+  },
+  {
+    "name": "missing_quota_points_to_fallback",
+    "tool": "check_project_quota",
+    "args": {"project_id": "acme-data-dev", "region": "europe-west4", "resource": "vcpu", "requested_amount": 10},
+    "expect": {"status": "error", "error_code": "QUOTA_NOT_FOUND"}
+  },
+  {
+    "name": "unknown_project",
+    "tool": "lookup_project",
+    "args": {"project_id": "acme-nope"},
+    "expect": {"status": "error", "error_code": "PROJECT_NOT_FOUND"}
+  },
+  {
+    "name": "gpu_fallback_top_region",
+    "tool": "recommend_fallback_regions",
+    "args": {"resource": "gpu", "exclude_region": "us-central1", "top_n": 1},
+    "expect": {"status": "success", "recommendations": [{"region": "europe-west4", "headroom_score": 75}]}
+  }
+]

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+sessions.db
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+.adk/
+*.egg-info/
